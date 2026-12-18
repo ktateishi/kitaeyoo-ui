@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KITAEYOO | 筋トレ記録アプリ</title>
+  <meta name="description" content="前回の重量と回数は最初から入っていて、同じならチェックを押すだけ。KITAEYOO は、ジムの休憩中に片手で使う筋トレ記録アプリです。">
+  <meta name="theme-color" content="#1D5DEC">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@600;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/demo.js" defer></script>
+</head>
+<body>
+  <main>
+    <section class="hero">
+      <img class="hero__image" src="assets/hero.webp" width="2400" height="1350" fetchpriority="high" alt="ジムのベンチでバーベルを挙げる人を、青の単色で表現した写真">
+      <div class="hero__body">
+        <h1 class="hero__title">KITAEYOO</h1>
+        <p class="hero__lead"><span>昨日の自分を超えるために</span><span>記録しよう</span></p>
+        <div class="hero__action">
+          <a class="button button--light" href="#">App Store で無料で入手</a>
+          <span class="hero__platform">iOS 15 以上 ・ Android 版は準備中</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="try">
+      <div class="try__copy">
+        <h2 class="try__title">
+          <span>チェックひとつで、</span>
+          <span class="try__accent">次のセットへ。</span>
+        </h2>
+        <p class="try__text">前回の重量と回数は、最初から入っています。<br>同じ重さなら、押すのはチェックだけ。<br>KITAEYOO は、ジムの休憩中に片手で使う筋トレ記録アプリです。</p>
+      </div>
+
+      <div class="try__stage" id="demo">
+        <div class="plates" aria-hidden="true">
+          <div class="plate plate--1"></div>
+          <div class="plate plate--2"></div>
+          <div class="plate plate--gap"></div>
+          <div class="plate plate--3"></div>
+          <div class="plate plate--4"></div>
+        </div>
+
+        <div class="phone" role="group" aria-label="ワークアウト記録のデモ">
+          <div class="phone__bar">
+            <span class="phone__title">胸の日</span>
+            <span class="phone__elapsed">経過 12:40</span>
+          </div>
+
+          <div class="exercise">
+            <div class="exercise__head">
+              <span class="exercise__name">ベンチプレス</span>
+              <span class="exercise__pr" id="demo-pr" hidden>自己ベスト更新</span>
+            </div>
+            <div id="demo-rows"></div>
+          </div>
+
+          <div class="rest" id="demo-rest" hidden>
+            <div class="rest__row">
+              <span class="rest__label">休憩</span>
+              <span class="rest__time" id="demo-rest-time">0:00</span>
+              <button class="rest__button" type="button" data-action="rest" data-delta="-15">-15</button>
+              <button class="rest__button" type="button" data-action="rest" data-delta="15">+15</button>
+              <button class="rest__close" type="button" data-action="rest-close" aria-label="タイマーを閉じる">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+              </button>
+            </div>
+            <div class="rest__track"><div class="rest__progress" id="demo-rest-progress"></div></div>
+          </div>
+
+          <div class="phone__footer" aria-hidden="true">
+            <span class="phone__ghost">種目を追加</span>
+            <span class="phone__finish">終了</span>
+          </div>
+        </div>
+
+        <div class="try__reset">
+          <button class="button-outline" id="demo-reset" type="button" data-action="reset" hidden>最初から</button>
+        </div>
+      </div>
+
+      <template id="tpl-active">
+        <div class="set-active">
+          <div class="set-active__values">
+            <span class="set-active__number" data-field="n"></span>
+            <div class="value value--weight"><span class="value__number" data-field="w"></span><span class="value__unit">kg</span></div>
+            <div class="value value--reps"><span class="value__number" data-field="r"></span><span class="value__unit">回</span></div>
+            <button class="check-large" type="button" data-action="toggle" aria-label="セットを完了">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+            </button>
+          </div>
+          <div class="steppers steppers--4">
+            <button class="stepper" type="button" data-action="adjust" data-target="w" data-delta="-5">-5</button>
+            <button class="stepper" type="button" data-action="adjust" data-target="w" data-delta="-0.5">-0.5</button>
+            <button class="stepper" type="button" data-action="adjust" data-target="w" data-delta="0.5">+0.5</button>
+            <button class="stepper" type="button" data-action="adjust" data-target="w" data-delta="5">+5</button>
+          </div>
+          <div class="steppers steppers--2">
+            <button class="stepper" type="button" data-action="adjust" data-target="r" data-delta="-1">回数 -1</button>
+            <button class="stepper" type="button" data-action="adjust" data-target="r" data-delta="1">回数 +1</button>
+          </div>
+        </div>
+      </template>
+
+      <template id="tpl-row">
+        <div class="set-row">
+          <span class="set-row__number" data-field="n"></span>
+          <span class="set-row__weight"><span data-field="w"></span> kg</span>
+          <span class="set-row__reps"><span data-field="r"></span> 回</span>
+          <button class="check" type="button" data-action="toggle">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          </button>
+        </div>
+      </template>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2 class="heading">ジムの中で、ちゃんと動く。</h2>
+        <div class="fact fact--first">
+          <h3 class="fact__title">圏外でも、止まらない。</h3>
+          <p class="fact__text">最初のサインインが済めば、記録も履歴もグラフも通信なしで使えます。<br>クラウドへの同期は、電波が戻ってから行われます。</p>
+        </div>
+        <div class="fact">
+          <h3 class="fact__title">休憩を、邪魔しない。</h3>
+          <p class="fact__text">セットを終えると休憩タイマーが自動で走り、終わると通知が届きます。<br>タイマーを出したまま次のセットも記録できます。</p>
+        </div>
+        <div class="fact fact--last">
+          <h3 class="fact__title">ない器具は、候補から消える。</h3>
+          <p class="fact__text">通っているジムの器具を選ぶと、使えない種目は候補に出ません。<br>自宅の日は「自宅」に切り替えるだけ。<br>収録している 1,324 種目は、すべて無料で使えます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--dark">
+      <div class="container split split--evidence">
+        <div class="stack">
+          <h2 class="heading heading--flush">その重量には、<span class="accent-blue">出典がある。</span></h2>
+          <p class="muted-text">目標のセット数、回数、重量の目安を出典をもとに計算します。<br>安全上限を超える値は、仕組みとして提示されません。<br>提案された値は、いつでも自分で書き換えられます。</p>
+        </div>
+        <div class="evidence">
+          <div class="evidence__head">
+            <span class="evidence__label">ベンチプレスの次回の目安</span>
+            <span class="evidence__value">102.5 kg × 6 回</span>
+          </div>
+          <dl class="evidence__list">
+            <div><dt>増やす条件</dt><dd>目標より 2 回多く、2 回続けて達成</dd></div>
+            <div><dt>上半身の増量幅</dt><dd>1 回につき 2.5% かつ 2.5kg まで</dd></div>
+            <div><dt>出典</dt><dd>ACSM Position Stand (2009) ほか</dd></div>
+          </dl>
+          <p class="evidence__note">目安は一般的な指針であり、医学的助言ではありません。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="container split split--band">
+        <h2 class="heading heading--flush">フォローも、ランキングも、ありません。</h2>
+        <p class="band__text">あなたの記録が、ほかのユーザーの目に触れる経路はありません。<br>これからも作りません。<br>比べる相手は、先週の自分だけです。</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2 class="heading heading--pricing">記録するだけなら、ずっと無料。</h2>
+        <div class="plans">
+          <div class="plan">
+            <div class="plan__head">
+              <h3 class="plan__name">無料</h3>
+              <span class="plan__price">¥0</span>
+            </div>
+            <ul class="plan__list">
+              <li>全 1,324 種目のワークアウト記録</li>
+              <li>前回値の自動入力と休憩タイマー</li>
+              <li>自己ベストの検知</li>
+              <li>根拠つきの目安</li>
+              <li>全期間の履歴と、バッジ</li>
+              <li>テンプレート 2 件、カスタム種目 3 件、ジム 1 か所まで</li>
+            </ul>
+            <p class="plan__note plan__note--muted">無料プランには広告が表示されます。</p>
+          </div>
+          <div class="plan plan--plus">
+            <div class="plan__head">
+              <h3 class="plan__name">KITAEYOO プラス</h3>
+              <span class="plan__cost"><span class="plan__price">¥200</span><span class="plan__period">/ 月</span></span>
+            </div>
+            <ul class="plan__list">
+              <li>広告の除去</li>
+              <li>テンプレート、カスタム種目、ジムが無制限</li>
+              <li>全期間のグラフ</li>
+              <li>部位別ボリュームと回復状況</li>
+              <li>プレート計算機、ウォームアップの自動生成</li>
+              <li>CSV エクスポート、月次・年次のサマリー（PDF）</li>
+            </ul>
+            <p class="plan__note">年額 ¥2,000 なら、2 か月分お得です。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing">
+      <h2 class="closing__title">次のセットから、記録しよう。</h2>
+      <a class="button button--light" href="#">App Store で無料で入手</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span class="footer__brand">KITAEYOO</span>
+    <nav class="footer__nav" aria-label="フッター">
+      <a href="privacy-policy/">プライバシーポリシー</a>
+      <a href="terms-of-service/">利用規約</a>
+      <a href="mailto:kitaeyoo.app@gmail.com">お問い合わせ</a>
+    </nav>
+  </footer>
+</body>
+</html>

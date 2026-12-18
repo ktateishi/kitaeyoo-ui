@@ -1,0 +1,9 @@
+<!-- アプリアイコン（ライト）。デザイン案 P-3「重ねたプレート」。iOS が角を丸めるので四角のまま。 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <rect width="1024" height="1024" fill="#1D5DEC"/>
+  <rect x="132" y="484" width="760" height="56" rx="28" fill="#BCCFFA"/>
+  <rect x="310" y="190" width="96" height="644" rx="40" fill="#FFFFFF"/>
+  <rect x="422" y="262" width="84" height="500" rx="36" fill="#FFFFFF"/>
+  <rect x="522" y="352" width="68" height="320" rx="30" fill="#FFC24D"/>
+  <rect x="606" y="432" width="52" height="160" rx="20" fill="#FFFFFF"/>
+</svg>
