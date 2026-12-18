@@ -1228,3 +1228,52 @@ dd {
 .legal-table td:first-child {
   font-weight: 500;
 }
+
+/* 言語の切り替え（JP / EN） */
+.lang-switch {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 18%);
+  font-family: var(--number);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.lang-switch a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 999px;
+  color: #fff;
+  text-decoration: none;
+}
+
+.lang-switch a[aria-current="page"] {
+  background: #fff;
+  color: var(--main-deep);
+}
+
+.hero .lang-switch {
+  position: absolute;
+  top: 16px;
+  right: var(--gutter);
+  z-index: 1;
+}
+
+.legal-header {
+  justify-content: space-between;
+}
+
+.legal__notice {
+  padding: 16px 20px;
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--sub);
+  font-size: 14px;
+}

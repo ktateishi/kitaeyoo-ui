@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KITAEYOO | Workout log for the gym</title>
+  <meta name="description" content="Your last weights and reps are already filled in, and if nothing changed, you can complete them all at once. KITAEYOO is a workout log you use with one hand between sets.">
+  <meta name="theme-color" content="#1D5DEC">
+  <link rel="alternate" hreflang="ja" href="https://ktateishi.github.io/kitaeyoo-ui/">
+  <link rel="alternate" hreflang="en" href="https://ktateishi.github.io/kitaeyoo-ui/en/">
+  <link rel="alternate" hreflang="x-default" href="https://ktateishi.github.io/kitaeyoo-ui/">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@600;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap">
+  <link rel="stylesheet" href="../assets/styles.css">
+  <script src="../assets/demo.js" defer></script>
+</head>
+<body>
+  <main>
+    <section class="hero">
+      <nav class="lang-switch" aria-label="言語 / Language"><a href="../" lang="ja" hreflang="ja">JP</a><a href="./" lang="en" aria-current="page">EN</a></nav>
+      <img class="hero__image" src="../assets/hero.webp" width="2400" height="1350" fetchpriority="high" alt="A person lifting a barbell on a gym bench, shown in a single shade of blue">
+      <div class="hero__body">
+        <h1 class="hero__title">KITAEYOO</h1>
+        <p class="hero__lead"><span>Log today.</span> <span>Beat yesterday.</span></p>
+        <div class="hero__action">
+          <a class="button button--light" href="#">Get it free on the App Store</a>
+          <span class="hero__platform">iOS 17 or later ・ Android coming soon</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="try">
+      <div class="try__copy">
+        <h2 class="try__title">
+          <span>One tap,</span>
+          <span class="try__accent">next set.</span>
+        </h2>
+        <p class="try__text">Your weights and reps from last time are already filled in.<br>If nothing changed, “Complete as last time” logs the remaining sets in one go.<br>The fields and the Done button sit in the lower half of the screen, within reach of your thumb.</p>
+      </div>
+
+      <div class="try__stage" id="demo">
+        <div class="plates" aria-hidden="true">
+          <div class="plate plate--1"></div>
+          <div class="plate plate--2"></div>
+          <div class="plate plate--gap"></div>
+          <div class="plate plate--3"></div>
+          <div class="plate plate--4"></div>
+        </div>
+
+        <div class="phone" role="group" aria-label="Workout logging demo">
+          <div class="phone__bar" aria-hidden="true">
+            <svg class="phone__back" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+            <span class="phone__title">In progress</span>
+          </div>
+
+          <div class="toast" id="demo-toast" role="status" hidden>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 3h10v2h3v3a4 4 0 0 1-4 4h-.3A5 5 0 0 1 13 14.9V18h3v3H8v-3h3v-3.1A5 5 0 0 1 8.3 12H8a4 4 0 0 1-4-4V5h3V3zm0 4H6v1a2 2 0 0 0 1 1.7V7zm10 0v2.7A2 2 0 0 0 18 8V7h-1z"/></svg>
+            <span class="toast__body"><strong>New personal best!</strong><span id="demo-toast-text"></span></span>
+          </div>
+
+          <div class="phone__body" id="demo-body">
+            <div class="exercise">
+              <div class="exercise__head">
+                <svg class="exercise__drag" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg>
+                <span class="exercise__name">Bench Press</span>
+                <span class="exercise__icons" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg>
+                </span>
+              </div>
+              <p class="exercise__next" id="demo-next" hidden></p>
+              <div id="demo-rows"></div>
+            </div>
+          </div>
+
+          <div class="phone__bottom">
+            <div class="rest" id="demo-rest" hidden>
+              <div class="rest__fill" id="demo-rest-fill"></div>
+              <div class="rest__row">
+                <svg class="rest__icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/></svg>
+                <span class="rest__label">Rest</span>
+                <span class="rest__time" id="demo-rest-time">0:00</span>
+                <button class="icon-button" type="button" data-action="rest" data-delta="-15" aria-label="Subtract 15 seconds">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg>
+                </button>
+                <button class="icon-button" type="button" data-action="rest" data-delta="15" aria-label="Add 15 seconds">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>
+                </button>
+                <button class="icon-button" type="button" data-action="rest-close" aria-label="Skip rest">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="phone__footer" aria-hidden="true">
+              <span class="phone__ghost">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5v14"/></svg>
+                Add exercise
+              </span>
+              <span class="phone__finish">Finish</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="try__reset">
+          <button class="button-outline" id="demo-reset" type="button" data-action="reset" hidden>Start over</button>
+        </div>
+      </div>
+
+      <template id="tpl-active">
+        <div class="set-active">
+          <div class="set-active__head">
+            <span class="set-active__number" data-field="n"></span>
+            <span class="set-active__previous" data-field="prev"></span>
+          </div>
+          <label class="field-label" for="demo-weight">Weight</label>
+          <div class="input">
+            <input class="input__value" id="demo-weight" data-input="w" inputmode="decimal" autocomplete="off">
+            <span class="input__unit">kg</span>
+          </div>
+          <div class="steppers steppers--4">
+            <button class="stepper" type="button" data-action="adjust" data-target="w" data-delta="-5">−5</button>
+            <button class="stepper" type="button" data-action="adjust" data-target="w" data-delta="-0.5">−0.5</button>
+            <button class="stepper" type="button" data-action="adjust" data-target="w" data-delta="0.5">+0.5</button>
+            <button class="stepper" type="button" data-action="adjust" data-target="w" data-delta="5">+5</button>
+          </div>
+          <div class="steppers steppers--2">
+            <button class="stepper stepper--load" type="button" data-action="load" data-direction="down">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+              <span data-field="down"></span>
+            </button>
+            <button class="stepper stepper--load" type="button" data-action="load" data-direction="up">
+              <span data-field="up"></span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+          <label class="field-label" for="demo-reps">Reps</label>
+          <div class="input">
+            <input class="input__value" id="demo-reps" data-input="r" inputmode="numeric" autocomplete="off">
+            <span class="input__unit">reps</span>
+          </div>
+          <div class="steppers steppers--2">
+            <button class="stepper" type="button" data-action="adjust" data-target="r" data-delta="-1">−1</button>
+            <button class="stepper" type="button" data-action="adjust" data-target="r" data-delta="1">+1</button>
+          </div>
+          <p class="set-active__hint">Tap a number to type it, or use the buttons to adjust</p>
+          <button class="pill pill--outline" type="button" data-action="as-previous">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12.5l4.5 4.5L15 8.5M10 16l1 1 9.5-9.5"/></svg>
+            <span data-field="as-previous"></span>
+          </button>
+          <button class="pill pill--filled" type="button" data-action="complete">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+            Done
+          </button>
+        </div>
+      </template>
+
+      <template id="tpl-row">
+        <div class="set-row">
+          <span class="set-row__number" data-field="n"></span>
+          <span class="set-row__field"><span data-field="w"></span><small>kg</small></span>
+          <span class="set-row__field set-row__field--reps"><span data-field="r"></span><small>reps</small></span>
+          <span class="pb" data-field="pb" hidden>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 3h10v2h3v3a4 4 0 0 1-4 4h-.3A5 5 0 0 1 13 14.9V18h3v3H8v-3h3v-3.1A5 5 0 0 1 8.3 12H8a4 4 0 0 1-4-4V5h3V3z"/></svg>PB
+          </span>
+          <button class="check" type="button" data-action="toggle">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          </button>
+        </div>
+      </template>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2 class="heading">Built to work inside the gym.</h2>
+        <div class="fact fact--first">
+          <h3 class="fact__title">No signal? No problem.</h3>
+          <p class="fact__text">After your first sign-in, logging, history and charts all work offline.<br>Your records sync to the cloud once you are back online.</p>
+        </div>
+        <div class="fact">
+          <h3 class="fact__title">Rest stays out of your way.</h3>
+          <p class="fact__text">Finish a set and the rest timer starts on its own, with a notification when it ends.<br>The time left and your next set also appear on the lock screen, where you can mark the set done.<br>You can keep logging while the timer is showing.</p>
+        </div>
+        <div class="fact">
+          <h3 class="fact__title">Only exercises your gym can do.</h3>
+          <p class="fact__text">Pick the equipment at your gym, and exercises you can’t do there are left out.<br>The app picks gym or home based on the days and times you usually train.<br>All 1,334 exercises are free to use.</p>
+        </div>
+        <div class="fact fact--last">
+          <h3 class="fact__title">Only weights you can load.</h3>
+          <p class="fact__text">Guides are rounded down to weights you can make with your gym’s plates and dumbbells.<br>While logging, one tap jumps to the next lighter or heavier weight you can load.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--surface">
+      <div class="container split split--menu">
+        <div class="stack">
+          <h2 class="heading heading--flush">Today’s plan, <span class="try__accent">built for you.</span></h2>
+          <p class="body-text">Tap “Start today’s menu” and choose how you feel and how much time you have.<br>The app starts from the template or body part you haven’t trained for longest, using exercises available where you are.<br>Pick a body part to avoid, and exercises that mainly work it are left out.</p>
+          <p class="body-text">Machine taken? Tap “Swap for another exercise” to switch to one that works the same muscles, keeping your sets.</p>
+        </div>
+        <div class="sheet" aria-label="Example of the Today’s menu screen" role="img">
+          <p class="sheet__title">Today’s menu</p>
+          <p class="sheet__label">How you feel</p>
+          <div class="segments"><span>Good</span><span class="is-selected">Normal</span><span>Go light</span></div>
+          <p class="sheet__label">Time</p>
+          <div class="segments"><span>30 min</span><span class="is-selected">45 min</span><span>60+ min</span></div>
+          <p class="sheet__label">Body parts to avoid (optional)</p>
+          <div class="chips"><span>Chest</span><span>Back</span><span class="is-selected">Shoulders</span><span>Upper arms</span><span>Upper legs</span></div>
+          <p class="sheet__label">Menu (3 exercises, about 34 min)</p>
+          <ul class="menu-list">
+            <li><span>Lat Pulldown</span><small>45 kg × 10 reps × 3 sets</small></li>
+            <li><span>Bent-Over Row</span><small>50 kg × 8 reps × 3 sets</small></li>
+            <li><span>Dumbbell Curl</span><small>10 kg × 12 reps × 3 sets</small></li>
+          </ul>
+          <span class="pill pill--filled sheet__go">Start</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--dark">
+      <div class="container split split--evidence">
+        <div class="stack">
+          <h2 class="heading heading--flush">Every weight <span class="accent-blue">has a source.</span></h2>
+          <p class="muted-text">Guides for sets, reps and weight are calculated from published sources and filled in as each set’s starting values.<br>Guides always stay within the app’s safety limits.<br>Values above those limits are only shown on “Good” days, as a separate suggestion with an at-your-own-risk note.<br>You can change any value at any time.</p>
+        </div>
+        <div class="evidence">
+          <div class="evidence__head">
+            <span class="evidence__label">Next time for Bench Press</span>
+            <span class="evidence__value">102.5 kg × 3–6 reps</span>
+          </div>
+          <dl class="evidence__list">
+            <div><dt>When to add weight</dt><dd>2 reps over target, two sessions in a row</dd></div>
+            <div><dt>Upper-body increase</dt><dd>Up to 2.5% and 2.5 kg at a time</dd></div>
+            <div><dt>Rounding</dt><dd>Down to a weight your gym can load</dd></div>
+            <div><dt>Sources</dt><dd>ACSM Position Stands (2026, 2009) and others</dd></div>
+          </dl>
+          <p class="evidence__note">This guide is general information, not medical advice.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2 class="heading">Forgot to log? Add it later.</h2>
+        <div class="cards">
+          <div class="card">
+            <h3 class="card__title">Log a past day</h3>
+            <p class="card__text">Tap an empty day on the calendar, choose a start time and duration, and log it on the same screen you always use.</p>
+          </div>
+          <div class="card">
+            <h3 class="card__title">Bring records in by CSV</h3>
+            <p class="card__text">Import exports from other workout apps or CSV files from a spreadsheet. Exercise names are matched automatically, and duplicates are skipped.</p>
+          </div>
+          <div class="card">
+            <h3 class="card__title">Paper notebook? Take a photo</h3>
+            <p class="card__text">Photograph a notebook or a screenshot, and the text is read on your device to draft your records. Images never leave your device.</p>
+          </div>
+        </div>
+        <p class="cards__note">Each import can be undone as a whole. The free plan imports records from the last month.</p>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="container split split--band">
+        <h2 class="heading heading--flush">No followers. No leaderboards.</h2>
+        <p class="band__text">There is no way for other users to see your records.<br>And we will never build one.<br>The only person to compare with is you, last week.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2 class="heading heading--pricing">Logging is free. Always.</h2>
+        <div class="plans">
+          <div class="plan">
+            <div class="plan__head">
+              <h3 class="plan__name">Free</h3>
+              <span class="plan__price">¥0</span>
+            </div>
+            <ul class="plan__list">
+              <li>Workout logging for all 1,334 exercises</li>
+              <li>Last-time values filled in, rest timer, logging from the lock screen</li>
+              <li>Today’s menu and guides backed by sources</li>
+              <li>Personal best detection, full history and badges</li>
+              <li>Logging past days, importing records (last month), JSON export</li>
+              <li>Up to 2 templates, 3 custom exercises and 1 gym</li>
+            </ul>
+            <p class="plan__note plan__note--muted">The free plan shows ads.</p>
+          </div>
+          <div class="plan plan--plus">
+            <div class="plan__head">
+              <h3 class="plan__name">KITAEYOO Plus</h3>
+              <span class="plan__cost"><span class="plan__price">¥200</span><span class="plan__period">/ month</span></span>
+            </div>
+            <ul class="plan__list">
+              <li>Ads removed</li>
+              <li>Unlimited templates, custom exercises and gyms</li>
+              <li>Charts for your whole history, volume by muscle and recovery</li>
+              <li>Import records from any date</li>
+              <li>Supersets and drop sets, photos on workouts</li>
+              <li>Plate calculator, auto warm-up sets</li>
+              <li>Goals, rest time and weight steps per exercise</li>
+              <li>CSV export, monthly and yearly summaries (PDF)</li>
+              <li>Theme colors, personal record history and more</li>
+            </ul>
+            <p class="plan__note">¥2,000 a year gets you 2 months free. Prices are shown in Japanese yen; the App Store shows the actual price.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing">
+      <h2 class="closing__title">Start logging from your next set.</h2>
+      <a class="button button--light" href="#">Get it free on the App Store</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span class="footer__brand">KITAEYOO</span>
+    <nav class="footer__nav" aria-label="Footer">
+      <a href="privacy-policy/">Privacy Policy</a>
+      <a href="terms-of-service/">Terms of Service</a>
+      <a href="mailto:kitaeyoo.app@gmail.com">Contact</a>
+    </nav>
+  </footer>
+</body>
+</html>

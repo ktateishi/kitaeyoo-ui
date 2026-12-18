@@ -11,6 +11,31 @@
     { weight: 60, reps: 8 },
   ];
 
+  // 画面の文言はページの言語（<html lang>）で切り替える。英語はアプリの英語表示に合わせる。
+  const TEXT = {
+    ja: {
+      next: (weight, sets) => `次回 ${weight}kg × 8〜12 回 × ${sets} セット`,
+      noLoad: '組める重さがありません',
+      load: (up, label) => `組める重さで 1 段${up ? '重く' : '軽く'}（${label}）`,
+      setNumber: (n) => `${n}セット目`,
+      previous: (weight, reps) => `前回 ${weight} × ${reps}`,
+      asPrevious: (count) => `前回と同じで ${count} セット完了`,
+      toggle: (n, done) => `${n}セット目を${done ? '未実施に戻す' : '完了'}`,
+      record: (weight) => `最大重量 ${weight} kg`,
+    },
+    en: {
+      next: (weight, sets) => `Next time: ${weight} kg × 8–12 reps × ${sets} sets`,
+      noLoad: 'No weight you can load',
+      load: (up, label) => `One step ${up ? 'heavier' : 'lighter'} you can load (${label})`,
+      setNumber: (n) => `Set ${n}`,
+      previous: (weight, reps) => `Last ${weight} × ${reps}`,
+      asPrevious: (count) => `Complete ${count} sets as last time`,
+      toggle: (n, done) => `Set ${n}: ${done ? 'mark as not done' : 'mark as done'}`,
+      record: (weight) => `Max weight ${weight} kg`,
+    },
+  };
+  const t = document.documentElement.lang.startsWith('en') ? TEXT.en : TEXT.ja;
+
   const root = document.getElementById('demo');
   const bodyEl = document.getElementById('demo-body');
   const rowsEl = document.getElementById('demo-rows');
@@ -69,7 +94,7 @@
     const done = sets.filter((set) => set.done);
     if (done.length === 0) return null;
     const weight = Math.max(...done.map((set) => set.weight));
-    return `次回 ${formatWeight(weight)}kg × 8〜12 回 × ${sets.length} セット`;
+    return t.next(formatWeight(weight), sets.length);
   };
 
   const fillLoadButton = (fragment, direction, value) => {
@@ -80,15 +105,15 @@
     button.dataset.value = value === null ? '' : String(value);
     button.setAttribute(
       'aria-label',
-      value === null ? '組める重さがありません' : `組める重さで 1 段${direction === 'up' ? '重く' : '軽く'}（${label}）`,
+      value === null ? t.noLoad : t.load(direction === 'up', label),
     );
   };
 
   const fillActive = (node, set, index) => {
-    node.querySelector('[data-field="n"]').textContent = `${index + 1}セット目`;
+    node.querySelector('[data-field="n"]').textContent = t.setNumber(index + 1);
     const previous = PREVIOUS[index];
     node.querySelector('[data-field="prev"]').textContent = previous
-      ? `前回 ${formatWeight(previous.weight)} × ${previous.reps}`
+      ? t.previous(formatWeight(previous.weight), previous.reps)
       : '';
     node.querySelector('[data-input="w"]').value = formatWeight(set.weight);
     node.querySelector('[data-input="r"]').value = String(set.reps);
@@ -103,7 +128,7 @@
     const count = asPreviousIndexes(state.sets, index).length;
     const asPrevious = node.querySelector('[data-action="as-previous"]');
     asPrevious.hidden = count < 2;
-    asPrevious.querySelector('[data-field="as-previous"]').textContent = `前回と同じで ${count} セット完了`;
+    asPrevious.querySelector('[data-field="as-previous"]').textContent = t.asPrevious(count);
   };
 
   const createRow = (set, index, activeIndex) => {
@@ -122,7 +147,7 @@
     const check = fragment.querySelector('.check');
     check.dataset.index = String(index);
     check.classList.toggle('check--done', set.done);
-    check.setAttribute('aria-label', `${index + 1}セット目を${set.done ? '未実施に戻す' : '完了'}`);
+    check.setAttribute('aria-label', t.toggle(index + 1, set.done));
     return fragment;
   };
 
@@ -233,7 +258,7 @@
         best,
         rest: FULL_REST_SECONDS,
         touched: true,
-        toast: record === null ? state.toast : showToast(`最大重量 ${formatWeight(record)} kg`),
+        toast: record === null ? state.toast : showToast(t.record(formatWeight(record))),
       },
       { reveal: true },
     );
