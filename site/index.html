@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>KITAEYOO | 筋トレ記録アプリ</title>
-  <meta name="description" content="前回の重量と回数は最初から入っていて、同じならチェックを押すだけ。KITAEYOO は、ジムの休憩中に片手で使う筋トレ記録アプリです。">
+  <meta name="description" content="前回の重量と回数は最初から入っていて、同じならまとめて完了。KITAEYOO は、ジムの休憩中に片手で使う筋トレ記録アプリです。">
   <meta name="theme-color" content="#1D5DEC">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,7 +22,7 @@
         <p class="hero__lead"><span>昨日の自分を超えるために</span><span>記録しよう</span></p>
         <div class="hero__action">
           <a class="button button--light" href="#">App Store で無料で入手</a>
-          <span class="hero__platform">iOS 15 以上 ・ Android 版は準備中</span>
+          <span class="hero__platform">iOS 17 以上 ・ Android 版は準備中</span>
         </div>
       </div>
     </section>
@@ -33,7 +33,7 @@
           <span>チェックひとつで、</span>
           <span class="try__accent">次のセットへ。</span>
         </h2>
-        <p class="try__text">前回の重量と回数は、最初から入っています。<br>同じ重さなら、押すのはチェックだけ。<br>KITAEYOO は、ジムの休憩中に片手で使う筋トレ記録アプリです。</p>
+        <p class="try__text">前回の重量と回数は、最初から入っています。<br>前回どおりなら「前回と同じで完了」で、残りのセットをまとめて記録。<br>入力欄と完了ボタンは画面の下半分に集めて、片手の親指で届くようにしました。</p>
       </div>
 
       <div class="try__stage" id="demo">
@@ -46,35 +46,58 @@
         </div>
 
         <div class="phone" role="group" aria-label="ワークアウト記録のデモ">
-          <div class="phone__bar">
-            <span class="phone__title">胸の日</span>
-            <span class="phone__elapsed">経過 12:40</span>
+          <div class="phone__bar" aria-hidden="true">
+            <svg class="phone__back" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+            <span class="phone__title">記録中</span>
           </div>
 
-          <div class="exercise">
-            <div class="exercise__head">
-              <span class="exercise__name">ベンチプレス</span>
-              <span class="exercise__pr" id="demo-pr" hidden>自己ベスト更新</span>
+          <div class="toast" id="demo-toast" role="status" hidden>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 3h10v2h3v3a4 4 0 0 1-4 4h-.3A5 5 0 0 1 13 14.9V18h3v3H8v-3h3v-3.1A5 5 0 0 1 8.3 12H8a4 4 0 0 1-4-4V5h3V3zm0 4H6v1a2 2 0 0 0 1 1.7V7zm10 0v2.7A2 2 0 0 0 18 8V7h-1z"/></svg>
+            <span class="toast__body"><strong>自己ベスト更新！</strong><span id="demo-toast-text"></span></span>
+          </div>
+
+          <div class="phone__body" id="demo-body">
+            <div class="exercise">
+              <div class="exercise__head">
+                <svg class="exercise__drag" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg>
+                <span class="exercise__name">ベンチプレス</span>
+                <span class="exercise__icons" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg>
+                </span>
+              </div>
+              <p class="exercise__next" id="demo-next" hidden></p>
+              <div id="demo-rows"></div>
             </div>
-            <div id="demo-rows"></div>
           </div>
 
-          <div class="rest" id="demo-rest" hidden>
-            <div class="rest__row">
-              <span class="rest__label">休憩</span>
-              <span class="rest__time" id="demo-rest-time">0:00</span>
-              <button class="rest__button" type="button" data-action="rest" data-delta="-15">-15</button>
-              <button class="rest__button" type="button" data-action="rest" data-delta="15">+15</button>
-              <button class="rest__close" type="button" data-action="rest-close" aria-label="タイマーを閉じる">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-              </button>
+          <div class="phone__bottom">
+            <div class="rest" id="demo-rest" hidden>
+              <div class="rest__fill" id="demo-rest-fill"></div>
+              <div class="rest__row">
+                <svg class="rest__icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/></svg>
+                <span class="rest__label">休憩</span>
+                <span class="rest__time" id="demo-rest-time">0:00</span>
+                <button class="icon-button" type="button" data-action="rest" data-delta="-15" aria-label="15 秒短縮">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg>
+                </button>
+                <button class="icon-button" type="button" data-action="rest" data-delta="15" aria-label="15 秒延長">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>
+                </button>
+                <button class="icon-button" type="button" data-action="rest-close" aria-label="休憩をスキップ">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                </button>
+              </div>
             </div>
-            <div class="rest__track"><div class="rest__progress" id="demo-rest-progress"></div></div>
-          </div>
 
-          <div class="phone__footer" aria-hidden="true">
-            <span class="phone__ghost">種目を追加</span>
-            <span class="phone__finish">終了</span>
+            <div class="phone__footer" aria-hidden="true">
+              <span class="phone__ghost">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5v14"/></svg>
+                種目を追加
+              </span>
+              <span class="phone__finish">終了</span>
+            </div>
           </div>
         </div>
 
@@ -85,34 +108,62 @@
 
       <template id="tpl-active">
         <div class="set-active">
-          <div class="set-active__values">
+          <div class="set-active__head">
             <span class="set-active__number" data-field="n"></span>
-            <div class="value value--weight"><span class="value__number" data-field="w"></span><span class="value__unit">kg</span></div>
-            <div class="value value--reps"><span class="value__number" data-field="r"></span><span class="value__unit">回</span></div>
-            <button class="check-large" type="button" data-action="toggle" aria-label="セットを完了">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
-            </button>
+            <span class="set-active__previous" data-field="prev"></span>
+          </div>
+          <label class="field-label" for="demo-weight">重量</label>
+          <div class="input">
+            <input class="input__value" id="demo-weight" data-input="w" inputmode="decimal" autocomplete="off">
+            <span class="input__unit">kg</span>
           </div>
           <div class="steppers steppers--4">
-            <button class="stepper" type="button" data-action="adjust" data-target="w" data-delta="-5">-5</button>
-            <button class="stepper" type="button" data-action="adjust" data-target="w" data-delta="-0.5">-0.5</button>
+            <button class="stepper" type="button" data-action="adjust" data-target="w" data-delta="-5">−5</button>
+            <button class="stepper" type="button" data-action="adjust" data-target="w" data-delta="-0.5">−0.5</button>
             <button class="stepper" type="button" data-action="adjust" data-target="w" data-delta="0.5">+0.5</button>
             <button class="stepper" type="button" data-action="adjust" data-target="w" data-delta="5">+5</button>
           </div>
           <div class="steppers steppers--2">
-            <button class="stepper" type="button" data-action="adjust" data-target="r" data-delta="-1">回数 -1</button>
-            <button class="stepper" type="button" data-action="adjust" data-target="r" data-delta="1">回数 +1</button>
+            <button class="stepper stepper--load" type="button" data-action="load" data-direction="down">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+              <span data-field="down"></span>
+            </button>
+            <button class="stepper stepper--load" type="button" data-action="load" data-direction="up">
+              <span data-field="up"></span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+            </button>
           </div>
+          <label class="field-label" for="demo-reps">回数</label>
+          <div class="input">
+            <input class="input__value" id="demo-reps" data-input="r" inputmode="numeric" autocomplete="off">
+            <span class="input__unit">回</span>
+          </div>
+          <div class="steppers steppers--2">
+            <button class="stepper" type="button" data-action="adjust" data-target="r" data-delta="-1">−1</button>
+            <button class="stepper" type="button" data-action="adjust" data-target="r" data-delta="1">+1</button>
+          </div>
+          <p class="set-active__hint">数字をタップして直接入力 ／ ボタンで微調整</p>
+          <button class="pill pill--outline" type="button" data-action="as-previous">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12.5l4.5 4.5L15 8.5M10 16l1 1 9.5-9.5"/></svg>
+            <span data-field="as-previous"></span>
+          </button>
+          <button class="pill pill--filled" type="button" data-action="complete">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+            完了
+          </button>
         </div>
       </template>
 
       <template id="tpl-row">
         <div class="set-row">
           <span class="set-row__number" data-field="n"></span>
-          <span class="set-row__weight"><span data-field="w"></span> kg</span>
-          <span class="set-row__reps"><span data-field="r"></span> 回</span>
+          <span class="set-row__field"><span data-field="w"></span><small>kg</small></span>
+          <span class="set-row__field set-row__field--reps"><span data-field="r"></span><small>回</small></span>
+          <span class="pb" data-field="pb" hidden>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 3h10v2h3v3a4 4 0 0 1-4 4h-.3A5 5 0 0 1 13 14.9V18h3v3H8v-3h3v-3.1A5 5 0 0 1 8.3 12H8a4 4 0 0 1-4-4V5h3V3z"/></svg>PB
+          </span>
           <button class="check" type="button" data-action="toggle">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
           </button>
         </div>
       </template>
@@ -127,11 +178,41 @@
         </div>
         <div class="fact">
           <h3 class="fact__title">休憩を、邪魔しない。</h3>
-          <p class="fact__text">セットを終えると休憩タイマーが自動で走り、終わると通知が届きます。<br>タイマーを出したまま次のセットも記録できます。</p>
+          <p class="fact__text">セットを終えると休憩タイマーが自動で走り、終わると通知が届きます。<br>ロック画面にも休憩の残りと次のセットが出て、そこで完了できます。<br>タイマーを出したまま次のセットも記録できます。</p>
+        </div>
+        <div class="fact">
+          <h3 class="fact__title">ない器具は、候補から消える。</h3>
+          <p class="fact__text">通っているジムの器具を選ぶと、使えない種目は候補に出ません。<br>ジムか自宅かは、いつも通う曜日と時間帯から選んでおきます。<br>収録している 1,334 種目は、すべて無料で使えます。</p>
         </div>
         <div class="fact fact--last">
-          <h3 class="fact__title">ない器具は、候補から消える。</h3>
-          <p class="fact__text">通っているジムの器具を選ぶと、使えない種目は候補に出ません。<br>自宅の日は「自宅」に切り替えるだけ。<br>収録している 1,324 種目は、すべて無料で使えます。</p>
+          <h3 class="fact__title">組めない重さは、出さない。</h3>
+          <p class="fact__text">目安は、ジムのプレートとダンベルで組める重さに切り下げます。<br>入力中は「1 段軽く・重く」で、組める前後の重さをワンタップ。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--surface">
+      <div class="container split split--menu">
+        <div class="stack">
+          <h2 class="heading heading--flush">今日やることは、<span class="try__accent">アプリが組む。</span></h2>
+          <p class="body-text">「今日のメニューで始める」を押して、調子と時間を選ぶだけ。<br>間が空いたテンプレートや部位から、今の場所で使える種目を並べます。<br>痛めている部位を選べば、その部位を主に使う種目は外します。</p>
+          <p class="body-text">マシンが埋まっていたら「代わりの種目に替える」。<br>同じ筋肉を使う種目に、セット数はそのまま差し替えます。</p>
+        </div>
+        <div class="sheet" aria-label="今日のメニューの画面の例" role="img">
+          <p class="sheet__title">今日のメニュー</p>
+          <p class="sheet__label">調子</p>
+          <div class="segments"><span>良い</span><span class="is-selected">ふつう</span><span>軽めにしたい</span></div>
+          <p class="sheet__label">時間</p>
+          <div class="segments"><span>30 分</span><span class="is-selected">45 分</span><span>60 分以上</span></div>
+          <p class="sheet__label">避けたい部位（任意）</p>
+          <div class="chips"><span>胸</span><span>背中</span><span class="is-selected">肩</span><span>上腕</span><span>太もも</span></div>
+          <p class="sheet__label">メニュー（3 種目・約 34 分）</p>
+          <ul class="menu-list">
+            <li><span>ラットプルダウン</span><small>45 kg × 10 回 × 3 セット</small></li>
+            <li><span>ベントオーバーロウ</span><small>50 kg × 8 回 × 3 セット</small></li>
+            <li><span>ダンベルカール</span><small>10 kg × 12 回 × 3 セット</small></li>
+          </ul>
+          <span class="pill pill--filled sheet__go">始める</span>
         </div>
       </div>
     </section>
@@ -140,20 +221,42 @@
       <div class="container split split--evidence">
         <div class="stack">
           <h2 class="heading heading--flush">その重量には、<span class="accent-blue">出典がある。</span></h2>
-          <p class="muted-text">目標のセット数、回数、重量の目安を出典をもとに計算します。<br>安全上限を超える値は、仕組みとして提示されません。<br>提案された値は、いつでも自分で書き換えられます。</p>
+          <p class="muted-text">目標のセット数、回数、重量の目安を出典をもとに計算し、セットの初期値に入れます。<br>目安は、安全上限の内側に収めます。<br>上限を超える値は、調子「良い」の日に自己責任の注意つきで示すだけです。<br>どの値も、いつでも自分で書き換えられます。</p>
         </div>
         <div class="evidence">
           <div class="evidence__head">
             <span class="evidence__label">ベンチプレスの次回の目安</span>
-            <span class="evidence__value">102.5 kg × 6 回</span>
+            <span class="evidence__value">102.5 kg × 3〜6 回</span>
           </div>
           <dl class="evidence__list">
             <div><dt>増やす条件</dt><dd>目標より 2 回多く、2 回続けて達成</dd></div>
             <div><dt>上半身の増量幅</dt><dd>1 回につき 2.5% かつ 2.5kg まで</dd></div>
-            <div><dt>出典</dt><dd>ACSM Position Stand (2009) ほか</dd></div>
+            <div><dt>重さの丸め方</dt><dd>今のジムで組める重さに切り下げ</dd></div>
+            <div><dt>出典</dt><dd>ACSM Position Stand (2026, 2009) ほか</dd></div>
           </dl>
           <p class="evidence__note">目安は一般的な指針であり、医学的助言ではありません。</p>
         </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2 class="heading">記録し忘れても、あとから入れられる。</h2>
+        <div class="cards">
+          <div class="card">
+            <h3 class="card__title">過去の日を、後から記録</h3>
+            <p class="card__text">カレンダーで記録のない日を押すと、その日の開始時刻と所要時間を選んで、いつもと同じ画面で記録できます。</p>
+          </div>
+          <div class="card">
+            <h3 class="card__title">ほかのアプリから、CSV で</h3>
+            <p class="card__text">ほかの記録アプリの書き出しや、表計算で作った CSV を取り込めます。種目名は自動で照合し、同じ記録は二重に入りません。</p>
+          </div>
+          <div class="card">
+            <h3 class="card__title">紙のノートは、写真で</h3>
+            <p class="card__text">ノートやスクリーンショットを撮ると、端末の中で文字を読み取って記録の下書きにします。画像は端末の外に送りません。</p>
+          </div>
+        </div>
+        <p class="cards__note">取り込んだ記録は、取り込みごとにまとめて取り消せます。無料プランで取り込めるのは直近 1 か月分です。</p>
       </div>
     </section>
 
@@ -174,11 +277,11 @@
               <span class="plan__price">¥0</span>
             </div>
             <ul class="plan__list">
-              <li>全 1,324 種目のワークアウト記録</li>
-              <li>前回値の自動入力と休憩タイマー</li>
-              <li>自己ベストの検知</li>
-              <li>根拠つきの目安</li>
-              <li>全期間の履歴と、バッジ</li>
+              <li>全 1,334 種目のワークアウト記録</li>
+              <li>前回値の自動入力、休憩タイマー、ロック画面からの記録</li>
+              <li>今日のメニューと、根拠つきの目安</li>
+              <li>自己ベストの検知、全期間の履歴とバッジ</li>
+              <li>後から記録、記録の取り込み（直近 1 か月分）、JSON の書き出し</li>
               <li>テンプレート 2 件、カスタム種目 3 件、ジム 1 か所まで</li>
             </ul>
             <p class="plan__note plan__note--muted">無料プランには広告が表示されます。</p>
@@ -191,10 +294,13 @@
             <ul class="plan__list">
               <li>広告の除去</li>
               <li>テンプレート、カスタム種目、ジムが無制限</li>
-              <li>全期間のグラフ</li>
-              <li>部位別ボリュームと回復状況</li>
+              <li>全期間のグラフ、部位別ボリュームと回復状況</li>
+              <li>記録の取り込みの全期間</li>
+              <li>スーパーセット・ドロップセット、ワークアウトへの写真添付</li>
               <li>プレート計算機、ウォームアップの自動生成</li>
+              <li>種目ごとの目標・休憩時間・刻み幅</li>
               <li>CSV エクスポート、月次・年次のサマリー（PDF）</li>
+              <li>テーマカラーの選択、自己ベストの更新の一覧 ほか</li>
             </ul>
             <p class="plan__note">年額 ¥2,000 なら、2 か月分お得です。</p>
           </div>
