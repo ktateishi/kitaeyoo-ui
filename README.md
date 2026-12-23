@@ -16,9 +16,9 @@ python3 -m http.server 8000 --directory site
 
 公開先: https://ktateishi.github.io/kitaeyoo-ui/
 
-## 公開前に差し替えるもの
+## ストアへのリンクと更新が必要なもの
 
-`site/index.html` と `site/en/index.html` の App Store のボタン（各 2 か所）の `href="#"` は仮のリンクです。ストアのページができたら差し替えてください。
+`site/index.html` と `site/en/index.html` の App Store のボタン（各 2 か所）は、ストアのページ（App Apple ID 6831078872）につないであります。日本語版は日本のストア、英語版は見る人の国のストアが開きます。
 
 プライバシーポリシー（`site/privacy-policy/`）と利用規約（`site/terms-of-service/`）は、アプリの送信データや機能を変えたら合わせて更新してください。
 
